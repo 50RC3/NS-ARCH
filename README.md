@@ -20,6 +20,9 @@ NS-ARCH provides a comprehensive pipeline for:
 
 The system is designed for high reliability, scalability, and security in production environments while remaining maintainable by a single developer.
 
+
+Designed for reliability, scalability, and security in production environments, NS-ARCH remains maintainable by a single developer.
+
 ## 🏗️ Architecture
 
 NS-ARCH follows a modular architecture with these key components:
@@ -244,5 +247,50 @@ Proprietary. All rights reserved.
 I built this because watching neural systems evolve feels like tracking ghosts through fog with broken instruments. You plug in telemetry, set up metrics, build dashboards—and still can't answer the one question that matters: "Is this architecture actually getting better?"
 Three weeks into a particularly stubborn optimization run, I found myself staring at 18 conflicting metrics across 6 dimensions. Performance up, safety down. Generalization improving, but utility tanking. The spreadsheets looked like battlefield casualty reports.
 
-I built NS-ARCH. Not because I needed more data—I was drowning in it. But because I needed a single, tamper-evident, cryptographically verifiable answer to: merge, evolve, hold, or isolate?
-
+NS-ARCH/
+│
+├── scorer/                # Metric normalization, smoothing, reliability, AGIHI
+│   ├── __init__.py
+│   ├── normalization.py
+│   ├── ewma.py
+│   ├── reliability.py
+│   └── agihi.py
+│
+├── gcu_applier/           # Guard Control Unit logic
+│   ├── __init__.py
+│   └── gcu.py
+│
+├── exporter/              # DP, export summaries
+│   ├── __init__.py
+│   └── export.py
+│
+├── coordinator/           # Priors aggregation, ledger, API
+│   ├── __init__.py
+│   ├── priors.py
+│   ├── ledger.py
+│   └── api.py
+│
+├── common/                # Shared cryptography, hashing, DP, messaging
+│   ├── __init__.py
+│   ├── crypto.py
+│   ├── dp.py
+│   ├── hashing.py
+│   └── messaging.py
+│
+├── configs/               # YAML configs: metric_params, weights, coordinator, priors_version
+│   ├── metric_params.yaml
+│   ├── dim_weights.yaml
+│   ├── coordinator.yaml
+│   └── priors_version.txt
+│
+├── keys/                  # Ed25519 key pairs
+│
+├── k8s/                   # Kubernetes manifests
+│
+├── tests/                 # Full coverage, pytest
+│
+├── Dockerfile
+├── docker-compose.yaml
+├── .env.sample
+├── README.md
+└── DEVLOG.md
