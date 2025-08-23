@@ -246,7 +246,7 @@ Proprietary. All rights reserved.
 
 I built this because watching neural systems evolve feels like tracking ghosts through fog with broken instruments. You plug in telemetry, set up metrics, build dashboards—and still can't answer the one question that matters: "Is this architecture actually getting better?"
 Three weeks into a particularly stubborn optimization run, I found myself staring at 18 conflicting metrics across 6 dimensions. Performance up, safety down. Generalization improving, but utility tanking. The spreadsheets looked like battlefield casualty reports.
-
+ ```
 NS-ARCH/
 │
 ├── scorer/                # Metric normalization, smoothing, reliability, AGIHI
@@ -294,3 +294,4 @@ NS-ARCH/
 ├── .env.sample
 ├── README.md
 └── DEVLOG.md
+```
